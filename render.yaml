@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: email-threat-detection
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENABLE_LIVE_EXTERNAL_LOOKUPS
+        value: "true"
+      - key: VIRUSTOTAL_API_KEY
+        sync: false
+      - key: SHODAN_API_KEY
+        sync: false
